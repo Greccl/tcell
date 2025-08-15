@@ -1126,3 +1126,15 @@ func FromImageColor(imageColor ic.Color) Color {
 	// NOTE image/color.Color RGB values range is [0, 0xFFFF] as uint32
 	return NewRGBColor(int32(r>>8), int32(g>>8), int32(b>>8))
 }
+
+
+func (self *Color) SetRGB(r, g, b int) {
+	rr := (Color(r) & 0xFF) << 16
+	gg := (Color(g) & 0xFF) << 8
+	bb := (Color(b) & 0xFF) << 0
+	*self = rr | gg | bb | ColorValid | ColorIsRGB
+}
+
+func (self *Color) SetIndex(i int) {
+	*self = Color(i) | ColorValid
+}

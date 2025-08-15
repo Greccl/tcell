@@ -64,6 +64,10 @@ func (s *Style) SetBackgroundRGB(r, g, b int32) {
 	s.bg = NewRGBColor(r, g, b)
 }
 
+func (s *Style) Set(other Style) {
+	*s = other
+}
+
 
 
 
